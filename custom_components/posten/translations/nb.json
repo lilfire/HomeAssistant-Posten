@@ -3,7 +3,7 @@
         "step": {
             "user": {
                 "title": "Posten",
-                "description": "Hvis du trenger hjep til konfigurasjon ta en titt her: https://github.com/BobTheShoplifter/HomeAssistant-Posten",
+                "description": "Hvis du trenger hjep til konfigurasjon ta en titt her: {documentation_url}",
                 "data": {
                     "postalcode": "Postnummer"
                 }
@@ -21,7 +21,8 @@
             "user": {
                 "data": {
                     "binary_sensor": "Binær sensor aktivert",
-                    "sensor": "Sensor aktivert"
+                    "sensor": "Sensor aktivert",
+                    "calendar": "Kalender aktivert"
                 }
             }
         }

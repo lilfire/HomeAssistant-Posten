@@ -3,7 +3,7 @@
         "step": {
             "user": {
                 "title": "Når kommer posten",
-                "description": "If you need help with the configuration have a look here: https://github.com/BobTheShoplifter/HomeAssistant-Posten",
+                "description": "If you need help with the configuration have a look here: {documentation_url}",
                 "data": {
                     "postalcode": "Postcode"
                 }
@@ -21,7 +21,8 @@
             "user": {
                 "data": {
                     "binary_sensor": "Binary sensor enabled",
-                    "sensor": "Sensor enabled"
+                    "sensor": "Sensor enabled",
+                    "calendar": "Calendar enabled"
                 }
             }
         }
