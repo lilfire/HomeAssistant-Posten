@@ -1,13 +1,13 @@
 """Test the Posten integration."""
 import datetime
-import importlib
+import subprocess
+import sys
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
-from custom_components.posten import config_flow
 from custom_components.posten.const import DOMAIN
 
 from .conftest import API_URL
@@ -52,10 +52,24 @@ async def test_states(hass, entry, aioclient_mock):
 
 async def test_no_deprecation_warnings(hass, entry, aioclient_mock, caplog):
     """Nothing in the integration is reported as deprecated."""
-    # Deprecated constants are only reported when the module is imported.
-    importlib.reload(config_flow)
     await _setup(hass, entry, aioclient_mock, json={"delivery_dates": DATES})
     assert "deprecated" not in caplog.text.lower()
+
+
+def test_no_deprecated_constants():
+    """Importing the modules uses no constant that Home Assistant will remove.
+
+    Home Assistant reports each constant once per process, hence the new one.
+    """
+    modules = ("api", "binary_sensor", "calendar", "config_flow", "entity", "sensor")
+    imports = "; ".join(f"import custom_components.posten.{name}" for name in modules)
+    result = subprocess.run(
+        [sys.executable, "-c", f"import logging; logging.basicConfig(); {imports}"],
+        capture_output=True,
+        check=True,
+        text=True,
+    )
+    assert "deprecated constant" not in result.stderr
 
 
 async def test_no_delivery_dates(hass, entry, aioclient_mock):
