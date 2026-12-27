@@ -6,7 +6,7 @@ import datetime
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from homeassistant.util.dt import as_utc, now
+from homeassistant.util.dt import as_local, now
 
 from .const import DOMAIN
 
@@ -43,12 +43,11 @@ class PostenCalendarEntity(CoordinatorEntity, CalendarEntity):
         end_date: datetime.datetime,
     ) -> list[CalendarEvent]:
         """Return calendar events within a datetime range."""
-        start = as_utc(start_date).date()
-        end = as_utc(end_date).date()
         return [
             event
             for event in self._events
-            if event.start < end and event.end > start
+            if event.start_datetime_local < as_local(end_date)
+            and event.end_datetime_local > as_local(start_date)
         ]
 
     @callback

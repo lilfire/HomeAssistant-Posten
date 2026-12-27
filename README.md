@@ -1,15 +1,13 @@
 # HomeAssistant-Posten
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/BobTheShoplifter/HomeAssistant-Posten)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/lilfire/HomeAssistant-Posten)
 
 [![GitHub Release][releases-shield]][releases]
 [![GitHub Activity][commits-shield]][commits]
 [![License][license-shield]][license]
 
-[![Project Maintenance][maintenance-shield]][user_profile]
-
-[![Discord][discord-shield]][discord]
-
 _Component to integrate with [posten][posten]._
+
+This is a maintained fork of [BobTheShoplifter/HomeAssistant-Posten](https://github.com/BobTheShoplifter/HomeAssistant-Posten) by Daniel Christensen.
 
 Posten integrasjon som trigger dagen når posten kommer: https://www.posten.no/levering-av-post
 
@@ -34,7 +32,7 @@ Posten integrasjon som trigger dagen når posten kommer: https://www.posten.no/l
 
 ### Method 1 (Installation using HACS)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BobTheShoplifter&repository=HomeAssistant-Posten&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lilfire&repository=HomeAssistant-Posten&category=integration)
 
 ### Method 2 (Manual)
 Copy contents of custom_components/posten/ to custom_components/posten/ in your Home Assistant config folder.
@@ -42,18 +40,25 @@ Copy contents of custom_components/posten/ to custom_components/posten/ in your 
 
 ## Configuration is done in the UI
 
+## Development
+
+```shell
+pip install -r requirements_test.txt
+pytest
+```
+
+To publish a release, raise the version in both `custom_components/posten/manifest.json`
+and `custom_components/posten/const.py`. When that reaches `main` and the tests pass,
+GitHub Actions creates the tag and the release.
+
 <!---->
 
 ---
 
 [posten]: https://posten.no
-[commits-shield]: https://img.shields.io/github/commit-activity/y/BobTheShoplifter/HomeAssistant-Posten.svg?style=for-the-badge
-[commits]: https://github.com/BobTheShoplifter/HomeAssistant-Posten/commits/master
-[discord]: https://2o.no/discord
-[discord-shield]: https://img.shields.io/discord/856974237956177920.svg?style=for-the-badge
-[license]: https://github.com/BobTheShoplifter/HomeAssistant-Posten/blob/main/LICENSE
-[license-shield]: https://img.shields.io/github/license/BobTheShoplifter/HomeAssistant-Posten.svg?style=for-the-badge
-[maintenance-shield]: https://img.shields.io/badge/maintainer-Daniel%20Christensen-blue.svg?style=for-the-badge
-[releases-shield]: https://img.shields.io/github/release/BobTheShoplifter/HomeAssistant-Posten.svg?style=for-the-badge
-[releases]: https://github.com/BobTheShoplifter/HomeAssistant-Posten/releases
-[user_profile]: https://github.com/BobTheShoplifter
+[commits-shield]: https://img.shields.io/github/commit-activity/y/lilfire/HomeAssistant-Posten.svg?style=for-the-badge
+[commits]: https://github.com/lilfire/HomeAssistant-Posten/commits/main
+[license]: https://github.com/lilfire/HomeAssistant-Posten/blob/main/LICENSE
+[license-shield]: https://img.shields.io/github/license/lilfire/HomeAssistant-Posten.svg?style=for-the-badge
+[releases-shield]: https://img.shields.io/github/release/lilfire/HomeAssistant-Posten.svg?style=for-the-badge
+[releases]: https://github.com/lilfire/HomeAssistant-Posten/releases

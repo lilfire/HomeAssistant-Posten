@@ -7,6 +7,7 @@ import voluptuous as vol
 from .api import IntegrationPostenApiClient, PostenApiError
 from .const import (
     CONF_POSTALCODE,
+    DOCUMENTATION_URL,
     DOMAIN,
     PLATFORMS,
 )
@@ -61,6 +62,7 @@ class PostenFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         """Show the configuration form to edit location data."""
         return self.async_show_form(
             step_id="user",
+            description_placeholders={"documentation_url": DOCUMENTATION_URL},
             data_schema=vol.Schema(
                 {
                     vol.Required(

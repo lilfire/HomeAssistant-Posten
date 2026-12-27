@@ -2,12 +2,13 @@
 """
 Custom integration to integrate posten with Home Assistant.
 For more details about this integration, please refer to
-https://github.com/BobTheShoplifter/HomeAssistant-Posten
+https://github.com/lilfire/HomeAssistant-Posten
 """
 from datetime import timedelta
 import logging
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -21,6 +22,8 @@ from .const import (
     PLATFORMS,
     STARTUP_MESSAGE,
 )
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 SCAN_INTERVAL = timedelta(hours=1)
 

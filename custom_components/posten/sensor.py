@@ -29,7 +29,7 @@ class IntegrationPostenSensor(IntegrationPostenEntity, SensorEntity):
     @property
     def native_value(self):
         """Return the native value of the sensor."""
-        return len(self._delivery_dates)
+        return [date.isoformat() for date in self._delivery_dates]
 
     @property
     def icon(self):
